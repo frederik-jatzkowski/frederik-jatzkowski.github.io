@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en" class="bg-purple-50">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link
+			rel="apple-touch-icon"
+			sizes="180x180"
+			href="../icon/apple-touch-icon.png"
+		/>
+		<link
+			rel="icon"
+			type="image/png"
+			sizes="32x32"
+			href="../icon/favicon-32x32.png"
+		/>
+		<link
+			rel="icon"
+			type="image/png"
+			sizes="16x16"
+			href="../icon/favicon-16x16.png"
+		/>
+		<link rel="manifest" href="../icon/site.webmanifest" />
+		<link href="../_app/immutable/entry/start.BvyXmI5-.js" rel="modulepreload">
+		<link href="../_app/immutable/entry/payload.DSmR2FwN.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/Tajvzt7p.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/CQkTTf1Z.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/D0d8JQmN.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/Bbkvzshl.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/z2Ng1OkB.js" rel="modulepreload">
+		<link href="../_app/immutable/entry/app.BMzkmU4w.js" rel="modulepreload">
+		<link href="../_app/immutable/nodes/0.BWT4TcjN.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/P3Pd_6ND.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/W7WCI2O_.js" rel="modulepreload">
+		<link href="../_app/immutable/nodes/3.CygLKTqj.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/CSXXELC8.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/C5tg3XwI.js" rel="modulepreload">
+		<!--nhu6f0--><meta name="description" content="Over the last weeks, I have been building go-lean, a tool that translates a subset of Go into Lean 4.
+	You write the logic in Go, state the laws it must obey right next to the code, and let Lean check the proofs."/><!----><title>Introducing go-lean | Frederik Jatzkowski</title>
+		<link href="../_app/immutable/assets/0.DPBW3nBs.css" rel="stylesheet">
+	</head>
+	<body data-sveltekit-preload-data="hover">
+		<div style="display: contents"><!--[--><!--[--><!--[0--><!--[--><div class="flex min-h-dvh flex-col"><header class="sticky top-0 z-50 bg-purple-950 text-white"><div class="page flex h-14 items-center justify-between"><a href="../" class="font-display text-lg font-semibold">Frederik Jatzkowski</a> <a href="../#posts" class="text-purple-200 decoration-amber-400 decoration-2 underline-offset-8 hover:text-white hover:underline">Posts</a></div></header> <main class="grow"><!--[--><!--[-1--><!--[--><article class="mx-auto max-w-3xl px-6 pt-12 pb-20 sm:px-8 sm:pt-20"><header><time datetime="2026-12-30" class="text-purple-700">30 December 2026</time> <div class="mt-3 text-purple-950"><h1 class="text-4xl font-bold sm:text-6xl"><!---->Introducing go-lean<!----></h1><!----></div> <!--[0--><p class="mt-4 text-xl text-balance text-purple-800 sm:text-2xl">Formal Verification for Go Programs in Lean</p><!--]--> <ul class="mt-6 flex flex-wrap gap-2"><!--[--><li class="rounded-full bg-purple-100 px-3 py-1 text-sm font-medium text-purple-800">go</li><li class="rounded-full bg-purple-100 px-3 py-1 text-sm font-medium text-purple-800">lean</li><li class="rounded-full bg-purple-100 px-3 py-1 text-sm font-medium text-purple-800">formal verification</li><!--]--></ul></header> <!--[0--><img src="../media/go-lean/hero.webp" alt="" class="mt-10 w-full rounded-xl bg-white ring-1 ring-purple-200"/><!--]--> <p class="mt-10 mb-8 text-xl leading-relaxed font-medium text-pretty text-purple-900">Over the last weeks, I have been building go-lean, a tool that translates a subset of Go into Lean 4.
+	You write the logic in Go, state the laws it must obey right next to the code, and let Lean check the proofs.</p> <!--[--><h2 class="mt-12 mb-4 text-2xl font-semibold text-purple-900 sm:text-3xl"><!---->Why Tests Are Not Always Enough<!----></h2><!----> <p class="my-5 text-lg leading-relaxed text-pretty"><!---->Unit tests check a function for the inputs we thought of. Code reviews catch some of the cases we
+	forgot. Both leave gaps: every untested input stays an open question. A proof can close that gap,
+	because it covers all inputs that satisfy its preconditions.<!----></p><!----> <p class="my-5 text-lg leading-relaxed text-pretty"><!---->The catch is that languages we use in industry, like Go, are hard to verify. Heap memory, side
+	effects and concurrency all complicate a formal model. So I built a bridge: keep the critical
+	decision logic in a functional subset of Go, translate that subset to Lean automatically, and
+	prove things there.<!----></p><!----> <h2 class="mt-12 mb-4 text-2xl font-semibold text-purple-900 sm:text-3xl"><!---->A Law Next to the Code<!----></h2><!----> <p class="my-5 text-lg leading-relaxed text-pretty"><!---->In go-lean, a law is a comment directive on a function or method. This one says that clamping a
+	number always lands between the two bounds, as long as the bounds are in order:<!----></p><!----> <pre class="my-6 overflow-x-auto rounded-xl bg-purple-950 p-5 text-sm leading-relaxed text-purple-50" tabindex="0" role="region" aria-label="Clamp function in Go with its law"><code>//golean:verify bounds : ∀ x low high : Int64, low ≤ high →
+//golean:verify+   low ≤ Clamp x low high ∧ Clamp x low high ≤ high
+func Clamp(x, low, high int64) int64 {
+    if x &lt; low {
+        return low
+    }
+    if x > high {
+        return high
+    }
+    return x
+}</code></pre><!----> <p class="my-5 text-lg leading-relaxed text-pretty"><!---->From this, go-lean generates a Lean model of <code>Clamp</code> and the formal statement of the law.
+	The proof lives in its own file and follows the two comparisons in the Go code:<!----></p><!----> <pre class="my-6 overflow-x-auto rounded-xl bg-purple-950 p-5 text-sm leading-relaxed text-purple-50" tabindex="0" role="region" aria-label="Proof of the law in Lean"><code>theorem bounds : Laws.bounds := by
+  intro x low high ordered
+  by_cases below : x &lt; low
+  · simp [Clamp, below, ordered]
+  · by_cases above : high &lt; x
+    · simp [Clamp, below, above, ordered]
+    · simpa [Clamp, below, above] using
+        And.intro (Int64.not_lt.mp below) (Int64.not_lt.mp above)</code></pre><!----> <p class="my-5 text-lg leading-relaxed text-pretty"><!---->Running <code>go tool go-lean verify</code> lets Lean check the proof. go-lean also checks that the
+	theorem really states the declared law and that no unfinished proof is hiding behind it.<!----></p><!----> <h2 class="mt-12 mb-4 text-2xl font-semibold text-purple-900 sm:text-3xl"><!---->How Far Does It Go?<!----></h2><!----> <p class="my-5 text-lg leading-relaxed text-pretty"><!---->Clamping a number is a nice start, but I wanted to know whether this holds up for real programs.
+	The repository contains several proven examples, including:<!----></p><!----> <ul class="my-5 list-disc space-y-2 pl-6 text-lg leading-relaxed marker:text-amber-500"><li><a class="font-medium text-purple-800 underline decoration-amber-400 decoration-2 underline-offset-4 transition-colors hover:text-purple-600" href="https://github.com/frederik-jatzkowski/go-lean/tree/main/examples/proven/bowling" target="_blank"><!---->Ten-pin bowling<!----></a><!---->, where
+		the scorer is proven to match an independent set of scoring rules for every sequence of rolls.</li> <li><a class="font-medium text-purple-800 underline decoration-amber-400 decoration-2 underline-offset-4 transition-colors hover:text-purple-600" href="https://github.com/frederik-jatzkowski/go-lean/tree/main/examples/proven/stack_machine_compiler" target="_blank"><!---->A small compiler for a stack machine<!----></a><!---->, with a proof that the bytecode preserves the meaning of the source expression.</li> <li><a class="font-medium text-purple-800 underline decoration-amber-400 decoration-2 underline-offset-4 transition-colors hover:text-purple-600" href="https://github.com/frederik-jatzkowski/go-lean/tree/main/examples/proven/c_subset_to_wasm" target="_blank"><!---->A compiler from a C subset to WebAssembly<!----></a><!---->, inspired by CompCert. It handles recursion, loops, pointers to locals and fixed-size
+		arrays.</li><!----></ul><!----> <p class="my-5 text-lg leading-relaxed text-pretty"><!---->The C compiler is the one I am most excited about. Its two lowering passes are written in Go, and
+	a single Lean theorem connects the source program to the exported WebAssembly function. The parser
+	and the binary encoder are outside the proof, so end-to-end tests compare the results with native
+	C instead.<!----></p><!----> <h2 class="mt-12 mb-4 text-2xl font-semibold text-purple-900 sm:text-3xl"><!---->Why Now?<!----></h2><!----> <p class="my-5 text-lg leading-relaxed text-pretty"><!---->Writing proofs by hand is slow, and that has kept formal verification out of most projects. LLMs
+	change this. They already write a lot of code, and they can write proofs too. The proof for the
+	stack machine compiler has about 1,400 lines of Lean, and an LLM helped me complete it within an
+	hour.<!----></p><!----> <p class="my-5 text-lg leading-relaxed text-pretty"><!---->This suggests a new division of labor. Humans specify the interfaces and the behavior they want.
+	The LLM writes the implementation and has to prove it correct, often finding its own mistakes
+	along the way. Lean does not care who wrote the proof, only whether it holds.<!----></p><!----> <p class="my-5 text-lg leading-relaxed text-pretty"><!---->I am not alone with this idea. In December, Anthropic released <a class="font-medium text-purple-800 underline decoration-amber-400 decoration-2 underline-offset-4 transition-colors hover:text-purple-600" href="https://thenewstack.io/anthropic-rattle-verified-language/" target="_blank"><!---->Rattle<!----></a><!---->, a
+	new Rust-like language for verifying AI-written code. go-lean takes a different route and brings
+	verification to a language that many teams already use.<!----></p><!----> <h2 class="mt-12 mb-4 text-2xl font-semibold text-purple-900 sm:text-3xl"><!---->What It Does Not Do Yet<!----></h2><!----> <p class="my-5 text-lg leading-relaxed text-pretty"><!---->Lean checks the laws against the generated model, not against the running Go program. You still
+	have to trust that the translation preserves the meaning of the Go code. Proving that is a
+	long-term goal. The supported subset is also deliberately small: pointers, raw slices and maps,
+	interfaces and ordinary loops have to stay outside the verified core.<!----></p><!----> <p class="my-5 text-lg leading-relaxed text-pretty"><!---->Next, I want to support more Go idioms and better contracts for external libraries. I am also
+	working on bootstrapping go-lean, so that parts of the translator are verified with go-lean
+	itself.<!----></p><!----> <h2 class="mt-12 mb-4 text-2xl font-semibold text-purple-900 sm:text-3xl"><!---->Try It Out<!----></h2><!----> <p class="my-5 text-lg leading-relaxed text-pretty"><!---->You need Go 1.27.1 or later and Elan, the Lean version manager. Then run this in your Go module:<!----></p><!----> <pre class="my-6 overflow-x-auto rounded-xl bg-purple-950 p-5 text-sm leading-relaxed text-purple-50" tabindex="0" role="region" aria-label="Setup commands"><code>go get -tool github.com/frederik-jatzkowski/go-lean/cmd/go-lean@latest
+go tool go-lean setup
+go tool go-lean doctor</code></pre><!----> <ul class="my-5 list-disc space-y-2 pl-6 text-lg leading-relaxed marker:text-amber-500"><li><a class="font-medium text-purple-800 underline decoration-amber-400 decoration-2 underline-offset-4 transition-colors hover:text-purple-600" href="https://frederik.jatzkow.ski/go-lean/docs/quickstart/" target="_blank"><!---->The quickstart walks you through your first proof.<!----></a><!----></li> <li><a class="font-medium text-purple-800 underline decoration-amber-400 decoration-2 underline-offset-4 transition-colors hover:text-purple-600" href="https://github.com/frederik-jatzkowski/go-lean" target="_blank"><!---->The source code and all examples are on GitHub.<!----></a><!----></li><!----></ul><!----> <p class="my-5 text-lg leading-relaxed text-pretty"><!---->The project is young and open source under the MIT License. If you try it, I would love to hear
+	what you prove with it!<!----></p><!----><!--]--></article> <section class="border-t border-purple-200 bg-purple-100/60 py-16"><div class="page"><h2 class="mb-8 text-3xl font-semibold text-purple-950">Further reading</h2> <div class="grid gap-6 md:grid-cols-2"><!--[--><article class="group relative flex flex-col overflow-hidden rounded-xl bg-white ring-1 ring-purple-200 transition-shadow hover:shadow-xl hover:shadow-purple-900/10 hover:ring-purple-400"><!--[0--><img src="../media/roots-compass/map_view.webp" alt="" loading="lazy" class="aspect-[1.91] w-full border-b border-purple-100 bg-white object-cover"/><!--]--> <div class="flex grow flex-col p-6"><time datetime="2024-08-22" class="text-sm text-purple-700">22 August 2024</time> <h3 class="mt-1 text-2xl font-semibold text-purple-950"><a href="../blog/Bringing_the_Past_to_Life" class="decoration-amber-400 decoration-2 underline-offset-4 group-hover:underline after:absolute after:inset-0">Bringing the Past to Life</a></h3> <p class="mt-3 mb-6 line-clamp-4 leading-relaxed text-purple-950/80">I am excited to share the launch of the ROOTS Compass,
+    an innovative online platform that offers interactive access
+    to the wide range of multidisciplinary research carried out
+    by the Cluster of Excellence ROOTS.</p> <ul class="mt-auto flex flex-wrap gap-2"><!--[--><li class="rounded-full bg-purple-100 px-3 py-1 text-sm font-medium text-purple-800">sveltekit</li><li class="rounded-full bg-purple-100 px-3 py-1 text-sm font-medium text-purple-800">postgres</li><li class="rounded-full bg-purple-100 px-3 py-1 text-sm font-medium text-purple-800">mapbox</li><!--]--></ul></div></article><article class="group relative flex flex-col overflow-hidden rounded-xl bg-white ring-1 ring-purple-200 transition-shadow hover:shadow-xl hover:shadow-purple-900/10 hover:ring-purple-400"><!--[0--><img src="../media/sea24/photolitography.png" alt="" loading="lazy" class="aspect-[1.91] w-full border-b border-purple-100 bg-white object-cover"/><!--]--> <div class="flex grow flex-col p-6"><time datetime="2024-07-24" class="text-sm text-purple-700">24 July 2024</time> <h3 class="mt-1 text-2xl font-semibold text-purple-950"><a href="../blog/Publishing_my_First_Paper" class="decoration-amber-400 decoration-2 underline-offset-4 group-hover:underline after:absolute after:inset-0">Publishing my First Paper</a></h3> <p class="mt-3 mb-6 line-clamp-4 leading-relaxed text-purple-950/80">I’m thrilled to announce that
+	my recent paper, “Barcode Selection and Layout Optimization in Spatial Transcriptomics,” has been
+	published in the proceedings of the 22nd International Symposium on Experimental Algorithms (SEA
+	2024), which took place in beautiful Vienna, Austria.</p> <ul class="mt-auto flex flex-wrap gap-2"><!--[--><li class="rounded-full bg-purple-100 px-3 py-1 text-sm font-medium text-purple-800">algorithm engineering</li><li class="rounded-full bg-purple-100 px-3 py-1 text-sm font-medium text-purple-800">cuda</li><!--]--></ul></div></article><!--]--></div></div></section><!--]--><!--]--><!--]--><!----></main> <footer class="bg-purple-950 py-8 text-sm text-purple-200"><div class="page flex flex-wrap justify-between gap-x-8 gap-y-3"><p>© 2026 Frederik Jatzkowski. All Rights Reserved</p> <p class="flex gap-6"><a class="hover:text-white" href="https://github.com/frederik-jatzkowski">GitHub</a> <a class="hover:text-white" href="https://www.linkedin.com/in/frederik-jatzkowski/">LinkedIn</a></p></div></footer></div><!--]--><!--]--><!--]--><!----> <!--[-1--><!--]--><!--]-->
+			
+			<script>
+				{
+					__sveltekit_1fe7c5t = {
+						base: new URL("..", location).pathname.slice(0, -1),
+						version: "1798631475450"
+					};
+
+					const element = document.currentScript.parentElement;
+
+					import("../_app/immutable/entry/start.BvyXmI5-.js").then(async (kit) => {
+						kit.init(__sveltekit_1fe7c5t);
+						const app = await import("../_app/immutable/entry/app.BMzkmU4w.js");
+						kit.start(app, element, {
+							node_ids: [0, 3],
+							data: [null,null],
+							form: null,
+							error: null
+						});
+					});
+				}
+			</script>
+		</div>
+	</body>
+</html>
