@@ -63,7 +63,7 @@
 
 <section id="posts" class="page scroll-mt-14 py-16 sm:py-20">
 	<h2 class="mb-8 text-3xl font-semibold sm:text-4xl">Latest posts</h2>
-	<div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+	<div class="grid gap-6 md:grid-cols-2">
 		{#each POSTS as post (post.identifier)}
 			<BlogPreviewCard {post} />
 		{/each}

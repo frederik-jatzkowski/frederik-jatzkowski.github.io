@@ -27,3 +27,9 @@
 @utility page {
 	@apply mx-auto w-full max-w-6xl px-6 sm:px-8;
 }
+
+@layer base {
+	:not(pre) > code {
+		@apply rounded-sm bg-purple-100 px-1.5 py-0.5 text-[0.9em] text-purple-900;
+	}
+}
