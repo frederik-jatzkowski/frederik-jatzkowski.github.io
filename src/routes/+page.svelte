@@ -22,7 +22,15 @@
 		<div>
 			<H1>Frederik Jatzkowski</H1>
 			<p class="mt-5 text-xl text-purple-200 sm:text-2xl">
-				Building the European Hyperscaler @STACKIT
+				Building the European Hyperscaler
+				<a
+					class="text-white underline decoration-amber-400 decoration-2 underline-offset-4 transition-colors hover:text-amber-300"
+					href="https://stackit.com/en"
+					target="_blank"
+					rel="noopener"
+				>
+					@STACKIT
+				</a>
 			</p>
 			<div class="mt-8 flex flex-wrap gap-3">
 				<a
