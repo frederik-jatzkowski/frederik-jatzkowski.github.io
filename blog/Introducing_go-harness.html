@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en" class="bg-purple-50">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link
+			rel="apple-touch-icon"
+			sizes="180x180"
+			href="../icon/apple-touch-icon.png"
+		/>
+		<link
+			rel="icon"
+			type="image/png"
+			sizes="32x32"
+			href="../icon/favicon-32x32.png"
+		/>
+		<link
+			rel="icon"
+			type="image/png"
+			sizes="16x16"
+			href="../icon/favicon-16x16.png"
+		/>
+		<link rel="manifest" href="../icon/site.webmanifest" />
+		<link href="../_app/immutable/entry/start.BvyXmI5-.js" rel="modulepreload">
+		<link href="../_app/immutable/entry/payload.DSmR2FwN.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/Tajvzt7p.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/CQkTTf1Z.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/D0d8JQmN.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/Bbkvzshl.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/z2Ng1OkB.js" rel="modulepreload">
+		<link href="../_app/immutable/entry/app.CpCVJ85N.js" rel="modulepreload">
+		<link href="../_app/immutable/nodes/0.DKB7KtCJ.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/P3Pd_6ND.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/W7WCI2O_.js" rel="modulepreload">
+		<link href="../_app/immutable/nodes/3.BCT4Nymv.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/BIzPEu03.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/C5tg3XwI.js" rel="modulepreload">
+		<!--nhu6f0--><meta name="description" content="I have worked on Go codebases with several million lines of code. At that size, an architecture only
+	survives if a machine can check it. go-harness is the tool I built from that experience."/><!----><title>Introducing go-harness | Frederik Jatzkowski</title>
+		<link href="../_app/immutable/assets/0.BOxX8VrR.css" rel="stylesheet">
+	</head>
+	<body data-sveltekit-preload-data="hover">
+		<div style="display: contents"><!--[--><!--[--><!--[0--><!--[--><div class="flex min-h-dvh flex-col"><header class="sticky top-0 z-50 bg-purple-950 text-white"><div class="page flex h-14 items-center justify-between"><a href="../" class="font-display text-lg font-semibold">Frederik Jatzkowski</a> <a href="../#posts" class="text-purple-200 decoration-amber-400 decoration-2 underline-offset-8 hover:text-white hover:underline">Posts</a></div></header> <main class="grow"><!--[--><!--[-1--><!--[--><article class="mx-auto max-w-3xl px-6 pt-12 pb-20 sm:px-8 sm:pt-20"><header><time datetime="2026-12-30" class="text-purple-700">30 December 2026</time> <div class="mt-3 text-purple-950"><h1 class="text-4xl font-bold sm:text-6xl"><!---->Introducing go-harness<!----></h1><!----></div> <!--[0--><p class="mt-4 text-xl text-balance text-purple-800 sm:text-2xl">What Multi-Million-Line Go Codebases Taught Me About Architecture</p><!--]--> <ul class="mt-6 flex flex-wrap gap-2"><!--[--><li class="rounded-full bg-purple-100 px-3 py-1 text-sm font-medium text-purple-800">go</li><li class="rounded-full bg-purple-100 px-3 py-1 text-sm font-medium text-purple-800">software architecture</li><li class="rounded-full bg-purple-100 px-3 py-1 text-sm font-medium text-purple-800">coding agents</li><!--]--></ul></header> <!--[0--><img src="../media/go-harness/hero.webp" alt="" class="mt-10 w-full rounded-xl bg-white ring-1 ring-purple-200"/><!--]--> <p class="mt-10 mb-8 text-xl leading-relaxed font-medium text-pretty text-purple-900">I have worked on Go codebases with several million lines of code. At that size, an architecture only
+	survives if a machine can check it. go-harness is the tool I built from that experience.</p> <!--[--><h2 class="mt-12 mb-4 text-2xl font-semibold text-purple-900 sm:text-3xl"><!---->What Changes at Millions of Lines<!----></h2><!----> <p class="my-5 text-lg leading-relaxed text-pretty"><!---->In a small service, you can keep the whole architecture in your head. In a codebase with millions
+	of lines, nobody can. You constantly work in code you have never seen, written by people you may
+	never have met. What helps you then is predictability: if every feature is built the same way, you
+	already know your way around.<!----></p><!----> <p class="my-5 text-lg leading-relaxed text-pretty"><!---->Go gives you a lot of freedom in how to structure a project. The compiler prevents import cycles,
+	but it has no opinion on where business logic belongs or what a service may accept as input. Teams
+	fill that gap with wiki pages and code reviews. Both depend on people remembering the rules, and
+	that does not scale. Each small exception looks harmless, and the next person copies it.<!----></p><!----> <p class="my-5 text-lg leading-relaxed text-pretty"><!---->My conclusion is simple: <strong>a rule that is not checked is only a suggestion.</strong><!----></p><!----> <h2 class="mt-12 mb-4 text-2xl font-semibold text-purple-900 sm:text-3xl"><!---->Every Declaration Needs a Place<!----></h2><!----> <p class="my-5 text-lg leading-relaxed text-pretty"><!---->go-harness checks Go modules with a domain and an application layer. It reads the type-checked
+	source and recognizes feature slices, services, entities, values, repositories and use cases. Each
+	feature has the same shape:<!----></p><!----> <pre class="my-6 overflow-x-auto rounded-xl bg-purple-950 p-5 text-sm leading-relaxed text-purple-50" tabindex="0" role="region" aria-label="Directory layout of a feature slice"><code>internal/domain/orders/
+├── service.go       operations
+├── entity/          state with identity
+├── value/           value types
+└── repository/      persistence contracts</code></pre><!----> <p class="my-5 text-lg leading-relaxed text-pretty"><!---->If a package or declaration has no recognized role, the check fails. Code that should not follow
+	these rules, such as infrastructure, has to be listed as an explicit exception. That way, the
+	exceptions are visible too.<!----></p><!----> <h2 class="mt-12 mb-4 text-2xl font-semibold text-purple-900 sm:text-3xl"><!---->Errors That Tell You What to Do<!----></h2><!----> <p class="my-5 text-lg leading-relaxed text-pretty"><!---->Take this operation, which looks perfectly fine at first glance:<!----></p><!----> <pre class="my-6 overflow-x-auto rounded-xl bg-purple-950 p-5 text-sm leading-relaxed text-purple-50" tabindex="0" role="region" aria-label="Service method in Go"><code>// Pay records the payment of an order.
+func (Service) Pay(order *ordersentity.Order) { order.Pay() }</code></pre><!----> <p class="my-5 text-lg leading-relaxed text-pretty"><!---->go-harness disagrees, and names the position, the rule and the possible fixes:<!----></p><!----> <pre class="my-6 overflow-x-auto rounded-xl bg-purple-950 p-5 text-sm leading-relaxed text-purple-50" tabindex="0" role="region" aria-label="Finding reported by go-harness"><code>internal/domain/orders/service.go:9:16: [service-aggregate-root]
+Pay parameter 1 uses ordersentity.Order;
+pass an aggregate root, an ID, or a domain value</code></pre><!----> <p class="my-5 text-lg leading-relaxed text-pretty"><!---->A service should only accept entities that own their consistency boundary. If <code>Order</code> does,
+	you say so in the code, and the check passes:<!----></p><!----> <pre class="my-6 overflow-x-auto rounded-xl bg-purple-950 p-5 text-sm leading-relaxed text-purple-50" tabindex="0" role="region" aria-label="Order marked as an aggregate root"><code>// Order owns the state of one order.
+//
+//goharness:domain:rootentity
+type Order struct {
+    id   int
+    paid bool
+}</code></pre><!----> <p class="my-5 text-lg leading-relaxed text-pretty"><!---->The marker is a single comment, but it turns a silent assumption into a decision that everyone can
+	see and review.<!----></p><!----> <h2 class="mt-12 mb-4 text-2xl font-semibold text-purple-900 sm:text-3xl"><!---->Reviews That Start With the Big Picture<!----></h2><!----> <p class="my-5 text-lg leading-relaxed text-pretty"><!---->A large diff shows you hundreds of changed lines, but not what they mean for the design.
+	go-harness can print the affected part of the architecture as Markdown: which services, contracts
+	and entities a change touches, with links to the source. You see the shape of a change before you
+	read its details.<!----></p><!----> <h2 class="mt-12 mb-4 text-2xl font-semibold text-purple-900 sm:text-3xl"><!---->Coding Agents Need the Same Guardrails<!----></h2><!----> <p class="my-5 text-lg leading-relaxed text-pretty"><!---->A coding agent is like a new colleague on their first day, every day. It does not know your
+	conventions, and it produces code faster than anyone can review it. In a large codebase, this
+	makes unchecked rules an even bigger problem.<!----></p><!----> <p class="my-5 text-lg leading-relaxed text-pretty"><!---->That is why go-harness generates an agent skill from the same configuration that drives the check.
+	The agent reads the conventions before it writes code, and the check confirms the result. You can
+	also define what an agent may change freely and where it has to ask first, for example before it
+	adds a new repository contract.<!----></p><!----> <h2 class="mt-12 mb-4 text-2xl font-semibold text-purple-900 sm:text-3xl"><!---->Opinionated, but Adoptable<!----></h2><!----> <p class="my-5 text-lg leading-relaxed text-pretty"><!---->go-harness is built for services with domain and application layers. If your project is structured
+	differently, it is probably not the right tool. Within that style, many rules can be relaxed, and
+	you can start with one layer and list everything else as unchecked. It also cannot tell you
+	whether your domain model is a good one. That remains our job.<!----></p><!----> <p class="my-5 text-lg leading-relaxed text-pretty"><!---->It pairs well with <a class="font-medium text-purple-800 underline decoration-amber-400 decoration-2 underline-offset-4 transition-colors hover:text-purple-600" href="../blog/Introducing_go-lean" target="_self"><!---->go-lean<!----></a><!---->, my tool for proving properties of Go code. One keeps the structure in order, the other the
+	logic.<!----></p><!----> <h2 class="mt-12 mb-4 text-2xl font-semibold text-purple-900 sm:text-3xl"><!---->Try It Out<!----></h2><!----> <p class="my-5 text-lg leading-relaxed text-pretty"><!---->With Go 1.27.1 or later, describe your layers in a small <code>go-harness.yaml</code> and run:<!----></p><!----> <pre class="my-6 overflow-x-auto rounded-xl bg-purple-950 p-5 text-sm leading-relaxed text-purple-50" tabindex="0" role="region" aria-label="Setup commands"><code>go get -tool github.com/frederik-jatzkowski/go-harness/cmd/go-harness@latest
+go tool go-harness check</code></pre><!----> <ul class="my-5 list-disc space-y-2 pl-6 text-lg leading-relaxed marker:text-amber-500"><li><a class="font-medium text-purple-800 underline decoration-amber-400 decoration-2 underline-offset-4 transition-colors hover:text-purple-600" href="https://frederik.jatzkow.ski/go-harness/docs/quickstart/" target="_blank"><!---->The quickstart builds the example above step by step.<!----></a><!----></li> <li><a class="font-medium text-purple-800 underline decoration-amber-400 decoration-2 underline-offset-4 transition-colors hover:text-purple-600" href="https://github.com/frederik-jatzkowski/go-harness" target="_blank"><!---->The source code is on GitHub, and go-harness checks itself.<!----></a><!----></li><!----></ul><!----> <p class="my-5 text-lg leading-relaxed text-pretty"><!---->The project is open source under the MIT License. If you work on a large Go codebase as well, I
+	would love to hear which rules you would want to enforce!<!----></p><!----><!--]--></article> <section class="border-t border-purple-200 bg-purple-100/60 py-16"><div class="page"><h2 class="mb-8 text-3xl font-semibold text-purple-950">Further reading</h2> <div class="grid gap-6 md:grid-cols-2"><!--[--><article class="group relative flex flex-col overflow-hidden rounded-xl bg-white ring-1 ring-purple-200 transition-shadow hover:shadow-xl hover:shadow-purple-900/10 hover:ring-purple-400"><!--[0--><img src="../media/go-lean/hero.webp" alt="" loading="lazy" class="aspect-[1.91] w-full border-b border-purple-100 bg-white object-cover"/><!--]--> <div class="flex grow flex-col p-6"><time datetime="2026-12-30" class="text-sm text-purple-700">30 December 2026</time> <h3 class="mt-1 text-2xl font-semibold text-purple-950"><a href="../blog/Introducing_go-lean" class="decoration-amber-400 decoration-2 underline-offset-4 group-hover:underline after:absolute after:inset-0">Introducing go-lean</a></h3> <p class="mt-3 mb-6 line-clamp-4 leading-relaxed text-purple-950/80">Over the last weeks, I have been building go-lean, a tool that translates a subset of Go into Lean 4.
+	You write the logic in Go, state the laws it must obey right next to the code, and let Lean check the proofs.</p> <ul class="mt-auto flex flex-wrap gap-2"><!--[--><li class="rounded-full bg-purple-100 px-3 py-1 text-sm font-medium text-purple-800">go</li><li class="rounded-full bg-purple-100 px-3 py-1 text-sm font-medium text-purple-800">lean</li><li class="rounded-full bg-purple-100 px-3 py-1 text-sm font-medium text-purple-800">formal verification</li><!--]--></ul></div></article><article class="group relative flex flex-col overflow-hidden rounded-xl bg-white ring-1 ring-purple-200 transition-shadow hover:shadow-xl hover:shadow-purple-900/10 hover:ring-purple-400"><!--[0--><img src="../media/roots-compass/map_view.webp" alt="" loading="lazy" class="aspect-[1.91] w-full border-b border-purple-100 bg-white object-cover"/><!--]--> <div class="flex grow flex-col p-6"><time datetime="2024-08-22" class="text-sm text-purple-700">22 August 2024</time> <h3 class="mt-1 text-2xl font-semibold text-purple-950"><a href="../blog/Bringing_the_Past_to_Life" class="decoration-amber-400 decoration-2 underline-offset-4 group-hover:underline after:absolute after:inset-0">Bringing the Past to Life</a></h3> <p class="mt-3 mb-6 line-clamp-4 leading-relaxed text-purple-950/80">I am excited to share the launch of the ROOTS Compass,
+    an innovative online platform that offers interactive access
+    to the wide range of multidisciplinary research carried out
+    by the Cluster of Excellence ROOTS.</p> <ul class="mt-auto flex flex-wrap gap-2"><!--[--><li class="rounded-full bg-purple-100 px-3 py-1 text-sm font-medium text-purple-800">sveltekit</li><li class="rounded-full bg-purple-100 px-3 py-1 text-sm font-medium text-purple-800">postgres</li><li class="rounded-full bg-purple-100 px-3 py-1 text-sm font-medium text-purple-800">mapbox</li><!--]--></ul></div></article><!--]--></div></div></section><!--]--><!--]--><!--]--><!----></main> <footer class="bg-purple-950 py-8 text-sm text-purple-200"><div class="page flex flex-wrap justify-between gap-x-8 gap-y-3"><p>© 2026 Frederik Jatzkowski. All Rights Reserved</p> <p class="flex gap-6"><a class="hover:text-white" href="https://github.com/frederik-jatzkowski">GitHub</a> <a class="hover:text-white" href="https://www.linkedin.com/in/frederik-jatzkowski/">LinkedIn</a></p></div></footer></div><!--]--><!--]--><!--]--><!----> <!--[-1--><!--]--><!--]-->
+			
+			<script>
+				{
+					__sveltekit_1057qwv = {
+						base: new URL("..", location).pathname.slice(0, -1),
+						version: "1798632928229"
+					};
+
+					const element = document.currentScript.parentElement;
+
+					import("../_app/immutable/entry/start.BvyXmI5-.js").then(async (kit) => {
+						kit.init(__sveltekit_1057qwv);
+						const app = await import("../_app/immutable/entry/app.CpCVJ85N.js");
+						kit.start(app, element, {
+							node_ids: [0, 3],
+							data: [null,null],
+							form: null,
+							error: null
+						});
+					});
+				}
+			</script>
+		</div>
+	</body>
+</html>
