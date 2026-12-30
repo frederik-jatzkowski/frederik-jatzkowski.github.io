@@ -64,8 +64,9 @@
 <section id="posts" class="page scroll-mt-14 py-16 sm:py-20">
 	<h2 class="mb-8 text-3xl font-semibold sm:text-4xl">Latest posts</h2>
 	<div class="grid gap-6 md:grid-cols-2">
-		{#each POSTS as post (post.identifier)}
-			<BlogPreviewCard {post} />
+		{#each POSTS as post, i (post.identifier)}
+			<!-- With an odd number of posts, the newest one fills a whole row. -->
+			<BlogPreviewCard {post} wide={i === 0 && POSTS.length % 2 === 1} />
 		{/each}
 	</div>
 </section>
