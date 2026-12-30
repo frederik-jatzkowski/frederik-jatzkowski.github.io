@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { assets } from '$app/paths';
-	import A from '$lib/shared/presentation/typography/A.svelte';
-	import H4 from '$lib/shared/presentation/typography/H4.svelte';
-	import P from '$lib/shared/presentation/typography/P.svelte';
+	import { asset } from '$app/paths';
+	import A from '#lib/shared/presentation/typography/A.svelte';
+	import H4 from '#lib/shared/presentation/typography/H4.svelte';
+	import P from '#lib/shared/presentation/typography/P.svelte';
 </script>
 
 <H4>The Problem: Reducing Errors in Barcode Synthesis</H4>
@@ -37,18 +37,19 @@
 
 <H4>Heuristic Solutions and GPU Acceleration</H4>
 
+<P>Our research has developed several heuristic algorithms, including:</P>
+<ul class="list-disc pl-8">
+	<li>A sorting-based algorithm</li>
+	<li>A greedy algorithm</li>
+	<li>A genetic algorithm</li>
+</ul>
 <P>
-	Our research has developed several heuristic algorithms, including:
-	<ul class="list-disc pl-8">
-		<li>A sorting-based algorithm</li>
-		<li>A greedy algorithm</li>
-		<li>A genetic algorithm</li>
-	</ul>
-	The most promising results so far come from the greedy algorithm, which we accelerated using GPU processing.
-	This GPU-accelerated approach significantly reduced runtime while still producing high-quality layouts.
-	For large-scale arrays with 1024×768 features, the greedy algorithm achieved a 35-40% improvement in
-	layout quality over random layouts, with solutions computed in about 15 seconds. These results suggest
-	that our methods could be applicable to real-world scenarios where speed and accuracy are critical.
+	The most promising results so far come from the greedy algorithm, which we accelerated using GPU
+	processing. This GPU-accelerated approach significantly reduced runtime while still producing
+	high-quality layouts. For large-scale arrays with 1024×768 features, the greedy algorithm achieved
+	a 35-40% improvement in layout quality over random layouts, with solutions computed in about 15
+	seconds. These results suggest that our methods could be applicable to real-world scenarios where
+	speed and accuracy are critical.
 </P>
 
 <H4>Reflections on the Presentation</H4>
@@ -73,18 +74,16 @@
 	possible without their expertise and encouragement.
 </P>
 
-<P>
-	Additional Information:
-	<ul class="list-disc pl-8">
-		<li>
-			<A href="https://mittelerde-meeting.uni-jena.de/" target="_blank">
-				The website of the 5th Central German Meeting on Bioinformatics.</A
-			>
-		</li>
-		<li>
-			<A href={`${assets}/media/mittelerde24/presentation.pdf`} target="_blank">
-				The slides of the talk.</A
-			>
-		</li>
-	</ul>
-</P>
+<P>Additional Information:</P>
+<ul class="list-disc pl-8">
+	<li>
+		<A href="https://mittelerde-meeting.uni-jena.de/" target="_blank">
+			The website of the 5th Central German Meeting on Bioinformatics.
+		</A>
+	</li>
+	<li>
+		<A href={asset('media/mittelerde24/presentation.pdf')} target="_blank">
+			The slides of the talk.
+		</A>
+	</li>
+</ul>

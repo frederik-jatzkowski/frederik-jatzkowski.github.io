@@ -1,14 +1,13 @@
 <script lang="ts">
-	import A from '$lib/shared/presentation/typography/A.svelte';
-	import P from '$lib/shared/presentation/typography/P.svelte';
+	import A from '#lib/shared/presentation/typography/A.svelte';
+	import P from '#lib/shared/presentation/typography/P.svelte';
 </script>
 
 <P>
 	This project, developed for the Kiel University in collaboration with multimedia designer
-	<A href="https://anketornow.de/" target="_blank">Anke Tornow</A>
-	, aims to showcase the intricate connections between human societies, environments, and
-	cultures over thousands of years. Our team has worked hard to create a portal that both experts
-	and the general public can explore with ease.
+	<A href="https://anketornow.de/" target="_blank">Anke Tornow</A>, aims to showcase the intricate
+	connections between human societies, environments, and cultures over thousands of years. Our team
+	has worked hard to create a portal that both experts and the general public can explore with ease.
 </P>
 
 <P>
@@ -34,10 +33,11 @@
 	but also invites users to explore and engage with the complexities of our shared past. You can
 	experience it yourself by visiting the portal at
 
-	<A target="_blank" href="https://www.roots-compass.org">www.roots-compass.org</A>
-	.
+	<A target="_blank" href="https://www.roots-compass.org">www.roots-compass.org</A>.
 </P>
 
 <P>
-	<A target="_blank" href="https://www.uni-kiel.de/en/details/news/128-roots-compass">Read the original press release here.</A>
+	<A target="_blank" href="https://www.uni-kiel.de/en/details/news/128-roots-compass">
+		Read the original press release here.
+	</A>
 </P>

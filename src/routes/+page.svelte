@@ -1,15 +1,19 @@
 <script lang="ts">
-	import P from '$lib/shared/presentation/typography/P.svelte';
-	import POSTS from '$lib/blog/posts/posts';
-	import BlogPreviewCard from '$lib/blog/engine/BlogPreviewCard.svelte';
-	import A from '$lib/shared/presentation/typography/A.svelte';
-	import { assets } from '$app/paths';
-	import H2 from '$lib/shared/presentation/typography/H2.svelte';
-	import Img from '$lib/shared/presentation/img/Img.svelte';
+	import P from '#lib/shared/presentation/typography/P.svelte';
+	import POSTS from '#lib/blog/posts/posts.ts';
+	import BlogPreviewCard from '#lib/blog/engine/BlogPreviewCard.svelte';
+	import A from '#lib/shared/presentation/typography/A.svelte';
+	import { asset } from '$app/paths';
+	import H2 from '#lib/shared/presentation/typography/H2.svelte';
+	import Img from '#lib/shared/presentation/img/Img.svelte';
 </script>
 
 <svelte:head>
 	<title>Frederik Jatzkowski</title>
+	<meta
+		name="description"
+		content="Frederik Jatzkowski, software engineer from Germany. Notes on algorithm engineering, GPU computing and web development."
+	/>
 </svelte:head>
 
 <section class="p-4 border-2 border-amber-400">
@@ -24,11 +28,11 @@
 		</div>
 		<div class="col-span-2 grid grid-cols-1 gap-2 lg:grid-cols-2">
 			<Img
-				src={`${assets}/media/mittelerde24/speaking.jpg`}
+				src={asset('media/mittelerde24/speaking.jpg')}
 				caption="Speaking at the 5th Central German Meeting on Bioinformatics."
 			/>
 			<Img
-				src={`${assets}/media/focusdays24/me.jpg`}
+				src={asset('media/focusdays24/me.jpg')}
 				caption="Collaborating at the FocusDays Hackathon 2024 hosted by CHECK24."
 			/>
 		</div>
@@ -37,8 +41,8 @@
 
 <section class="mt-8 p-4 border-2 border-amber-400">
 	<H2>Latest Posts</H2>
-	<div class="grid grid-cols-1 gap-4 lg:grid-cols-4  md:grid-cols-2">
-		{#each POSTS.slice(0, 4) as post}
+	<div class="grid grid-cols-1 gap-4 lg:grid-cols-4 md:grid-cols-2">
+		{#each POSTS.slice(0, 4) as post (post.identifier)}
 			<BlogPreviewCard {post} />
 		{/each}
 	</div>
