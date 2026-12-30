@@ -4,6 +4,4 @@
 	let { keyword }: { keyword: Keyword } = $props();
 </script>
 
-<span class="inline-block px-4 py-1 bg-purple-800 text-xs text-amber-400 rounded-full m-1">
-	#{keyword}
-</span>
+<li class="rounded-full bg-purple-100 px-3 py-1 text-sm font-medium text-purple-800">{keyword}</li>

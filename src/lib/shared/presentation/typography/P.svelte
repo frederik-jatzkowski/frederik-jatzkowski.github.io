@@ -4,6 +4,4 @@
 	let { children }: { children: Snippet } = $props();
 </script>
 
-<p class="font-sans text-base text-justify py-2 text-purple-950">
-	{@render children()}
-</p>
+<p class="my-5 text-lg leading-relaxed text-pretty">{@render children()}</p>

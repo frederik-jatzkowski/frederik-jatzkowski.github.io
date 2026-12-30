@@ -1,1 +1,29 @@
 @import 'tailwindcss';
+@import '@fontsource-variable/bricolage-grotesque';
+@import '@fontsource-variable/instrument-sans';
+
+@theme {
+	--font-sans: 'Instrument Sans Variable', ui-sans-serif, system-ui, sans-serif;
+	--font-display: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+	body {
+		@apply font-sans text-purple-950 antialiased;
+	}
+
+	h1,
+	h2,
+	h3,
+	h4 {
+		@apply font-display tracking-tight text-balance;
+	}
+
+	:focus-visible {
+		@apply rounded-xs outline-2 outline-offset-4 outline-amber-500;
+	}
+}
+
+@utility page {
+	@apply mx-auto w-full max-w-6xl px-6 sm:px-8;
+}

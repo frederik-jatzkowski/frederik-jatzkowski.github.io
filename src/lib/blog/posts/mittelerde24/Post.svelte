@@ -1,11 +1,12 @@
 <script lang="ts">
 	import { asset } from '$app/paths';
 	import A from '#lib/shared/presentation/typography/A.svelte';
-	import H4 from '#lib/shared/presentation/typography/H4.svelte';
+	import H2 from '#lib/shared/presentation/typography/H2.svelte';
 	import P from '#lib/shared/presentation/typography/P.svelte';
+	import Ul from '#lib/shared/presentation/typography/Ul.svelte';
 </script>
 
-<H4>The Problem: Reducing Errors in Barcode Synthesis</H4>
+<H2>The Problem: Reducing Errors in Barcode Synthesis</H2>
 <P>
 	Spatial transcriptomics is a powerful technique for mapping gene expression across tissue samples.
 	It relies on applying transcripts to an array with 1024×768 features, where each transcript is
@@ -20,7 +21,7 @@
 	complicating the gene expression analysis.
 </P>
 
-<H4>Our Approach: Optimizing Barcode Layouts</H4>
+<H2>Our Approach: Optimizing Barcode Layouts</H2>
 <P>
 	In my talk, I discussed how our research addresses this problem by focusing on barcode layout
 	optimization. The goal is to minimize the similarity between neighboring barcodes, reducing the
@@ -35,14 +36,14 @@
 	of computing near-optimal layouts.
 </P>
 
-<H4>Heuristic Solutions and GPU Acceleration</H4>
+<H2>Heuristic Solutions and GPU Acceleration</H2>
 
 <P>Our research has developed several heuristic algorithms, including:</P>
-<ul class="list-disc pl-8">
+<Ul>
 	<li>A sorting-based algorithm</li>
 	<li>A greedy algorithm</li>
 	<li>A genetic algorithm</li>
-</ul>
+</Ul>
 <P>
 	The most promising results so far come from the greedy algorithm, which we accelerated using GPU
 	processing. This GPU-accelerated approach significantly reduced runtime while still producing
@@ -52,7 +53,7 @@
 	speed and accuracy are critical.
 </P>
 
-<H4>Reflections on the Presentation</H4>
+<H2>Reflections on the Presentation</H2>
 <P>
 	The response to my talk was very encouraging. Attendees expressed interest in the potential
 	applications of this research to other areas of bioinformatics and gene expression analysis. There
@@ -67,7 +68,7 @@
 	transcriptomics.
 </P>
 
-<H4>Acknowledgements</H4>
+<H2>Acknowledgements</H2>
 <P>
 	I’d like to express my gratitude to my supervisors, Prof. Dr. Matthias Müller-Hannemann and Dr.
 	Steffen Schüler and Antonia Schmidt for the great collaboration. This work would not have been
@@ -75,7 +76,7 @@
 </P>
 
 <P>Additional Information:</P>
-<ul class="list-disc pl-8">
+<Ul>
 	<li>
 		<A href="https://mittelerde-meeting.uni-jena.de/" target="_blank">
 			The website of the 5th Central German Meeting on Bioinformatics.
@@ -86,4 +87,4 @@
 			The slides of the talk.
 		</A>
 	</li>
-</ul>
+</Ul>

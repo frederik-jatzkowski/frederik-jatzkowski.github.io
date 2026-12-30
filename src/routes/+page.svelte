@@ -1,11 +1,12 @@
 <script lang="ts">
-	import P from '#lib/shared/presentation/typography/P.svelte';
-	import POSTS from '#lib/blog/posts/posts.ts';
-	import BlogPreviewCard from '#lib/blog/engine/BlogPreviewCard.svelte';
-	import A from '#lib/shared/presentation/typography/A.svelte';
 	import { asset } from '$app/paths';
-	import H2 from '#lib/shared/presentation/typography/H2.svelte';
+	import BlogPreviewCard from '#lib/blog/engine/BlogPreviewCard.svelte';
+	import POSTS from '#lib/blog/posts/posts.ts';
+	import BarcodeStrip from '#lib/shared/presentation/BarcodeStrip.svelte';
 	import Img from '#lib/shared/presentation/img/Img.svelte';
+	import H1 from '#lib/shared/presentation/typography/H1.svelte';
+
+	const button = 'rounded-lg px-5 py-3 font-semibold transition-colors';
 </script>
 
 <svelte:head>
@@ -16,33 +17,54 @@
 	/>
 </svelte:head>
 
-<section class="p-4 border-2 border-amber-400">
-	<div class="grid grid-cols-2 gap-2 lg:grid-cols-5 md:grid-cols-5">
-		<div class="col-span-3">
-			<H2>About Me</H2>
-			<P>Software Engineer @ CHECK24, Germany</P>
-			<P>
-				<A href="https://github.com/frederik-jatzkowski" target="_blank">Github</A>
-				| <A href="https://www.linkedin.com/in/frederik-jatzkowski/" target="_blank">LinkedIn</A>
-			</P>
+<section class="bg-purple-950 text-white">
+	<div class="page grid items-center gap-12 py-14 lg:grid-cols-2 lg:py-20">
+		<div>
+			<H1>Frederik Jatzkowski</H1>
+			<p class="mt-5 text-xl text-purple-200 sm:text-2xl">
+				Building the European Hyperscaler @STACKIT
+			</p>
+			<div class="mt-8 flex flex-wrap gap-3">
+				<a
+					class={[button, 'bg-amber-400 text-purple-950 hover:bg-amber-300']}
+					href="https://github.com/frederik-jatzkowski"
+					target="_blank"
+					rel="noopener"
+				>
+					GitHub
+				</a>
+				<a
+					class={[button, 'ring-1 ring-purple-400 ring-inset hover:bg-purple-900']}
+					href="https://www.linkedin.com/in/frederik-jatzkowski/"
+					target="_blank"
+					rel="noopener"
+				>
+					LinkedIn
+				</a>
+			</div>
 		</div>
-		<div class="col-span-2 grid grid-cols-1 gap-2 lg:grid-cols-2">
+		<div class="grid grid-cols-2 gap-4 sm:gap-6">
 			<Img
-				src={asset('media/mittelerde24/speaking.jpg')}
-				caption="Speaking at the 5th Central German Meeting on Bioinformatics."
+				src={asset('media/focusdays24/me.webp')}
+				width={800}
+				height={1000}
+				caption="Collaborating at the FocusDays Hackathon 2024 hosted by CHECK24."
 			/>
 			<Img
-				src={asset('media/focusdays24/me.jpg')}
-				caption="Collaborating at the FocusDays Hackathon 2024 hosted by CHECK24."
+				src={asset('media/mittelerde24/speaking.webp')}
+				width={800}
+				height={1000}
+				caption="Speaking at the 5th Central German Meeting on Bioinformatics."
 			/>
 		</div>
 	</div>
+	<BarcodeStrip />
 </section>
 
-<section class="mt-8 p-4 border-2 border-amber-400">
-	<H2>Latest Posts</H2>
-	<div class="grid grid-cols-1 gap-4 lg:grid-cols-4 md:grid-cols-2">
-		{#each POSTS.slice(0, 4) as post (post.identifier)}
+<section id="posts" class="page scroll-mt-14 py-16 sm:py-20">
+	<h2 class="mb-8 text-3xl font-semibold sm:text-4xl">Latest posts</h2>
+	<div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+		{#each POSTS as post (post.identifier)}
 			<BlogPreviewCard {post} />
 		{/each}
 	</div>

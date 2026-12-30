@@ -4,7 +4,4 @@
 	let { children }: { children: Snippet } = $props();
 </script>
 
-<h4 class="font-sans text-xl text-left py-2 text-purple-900 my-4">
-	{@render children()}
-	<div class="h-px bg-amber-400 w-1/2 mt-1"></div>
-</h4>
+<h4 class="mt-6 mb-2 text-lg font-semibold text-purple-900">{@render children()}</h4>

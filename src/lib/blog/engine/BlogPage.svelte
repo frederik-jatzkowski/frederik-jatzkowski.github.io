@@ -1,7 +1,6 @@
 <script lang="ts">
 	import { asset } from '$app/paths';
-	import H2 from '#lib/shared/presentation/typography/H2.svelte';
-	import P from '#lib/shared/presentation/typography/P.svelte';
+	import H1 from '#lib/shared/presentation/typography/H1.svelte';
 	import POSTS from '../posts/posts';
 	import type BlogPost from './BlogPost';
 	import BlogPreviewCard from './BlogPreviewCard.svelte';
@@ -10,55 +9,50 @@
 	let { post }: { post: BlogPost } = $props();
 
 	const Body = $derived(post.body);
-	const others = $derived(POSTS.filter((each) => each.identifier !== post.identifier).slice(0, 4));
+	const others = $derived(POSTS.filter((each) => each.identifier !== post.identifier).slice(0, 2));
 </script>
 
 <svelte:head>
-	<title>{post.title}</title>
+	<title>{post.title} | Frederik Jatzkowski</title>
 	<meta name="description" content={post.intro} />
 </svelte:head>
 
-<article>
-	<h2 class="font-sans text-3xl text-center text-purple-900 mb-4">
-		{post.title}
-	</h2>
-	<h3 class="font-sans text-xl text-center text-purple-900 mb-8">
-		{post.subtitle}
-		<div class="h-px bg-amber-400 w-1/2 mx-auto mt-4"></div>
-	</h3>
-	{#each post.keywords as keyword (keyword)}
-		<KeywordBadge {keyword} />
-	{/each}
-
-	<time datetime={post.isoDate} class="block my-4">
-		{post.displayDate}
-	</time>
+<article class="mx-auto max-w-3xl px-6 pt-12 pb-20 sm:px-8 sm:pt-20">
+	<header>
+		<time datetime={post.isoDate} class="text-purple-700">{post.displayDate}</time>
+		<div class="mt-3 text-purple-950"><H1>{post.title}</H1></div>
+		{#if post.subtitle}
+			<p class="mt-4 text-xl text-balance text-purple-800 sm:text-2xl">{post.subtitle}</p>
+		{/if}
+		<ul class="mt-6 flex flex-wrap gap-2">
+			{#each post.keywords as keyword (keyword)}
+				<KeywordBadge {keyword} />
+			{/each}
+		</ul>
+	</header>
 
 	{#if post.heroImage}
-		<div class="grid grid-cols-1 mb-8 lg:grid-cols-3 lg:gap-8">
-			<div class="col-span-1">
-				<img src={asset(post.heroImage)} alt="" class="border-4 border-amber-400" />
-			</div>
-			<div class="col-span-2">
-				<P>
-					{post.intro}
-				</P>
-			</div>
-		</div>
-	{:else}
-		<P>
-			{post.intro}
-		</P>
+		<img
+			src={asset(post.heroImage)}
+			alt=""
+			class="mt-10 w-full rounded-xl bg-white ring-1 ring-purple-200"
+		/>
 	{/if}
+
+	<p class="mt-10 mb-8 text-xl leading-relaxed font-medium text-pretty text-purple-900">
+		{post.intro}
+	</p>
 
 	<Body />
 </article>
 
-<section class="mt-8 p-4 border-2 border-amber-400">
-	<H2>Further Reading</H2>
-	<div class="grid grid-cols-1 gap-4 lg:grid-cols-4">
-		{#each others as other (other.identifier)}
-			<BlogPreviewCard post={other} />
-		{/each}
+<section class="border-t border-purple-200 bg-purple-100/60 py-16">
+	<div class="page">
+		<h2 class="mb-8 text-3xl font-semibold text-purple-950">Further reading</h2>
+		<div class="grid gap-6 md:grid-cols-2">
+			{#each others as other (other.identifier)}
+				<BlogPreviewCard post={other} />
+			{/each}
+		</div>
 	</div>
 </section>

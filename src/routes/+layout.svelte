@@ -6,22 +6,32 @@
 	let { children }: { children: Snippet } = $props();
 </script>
 
-<header
-	class="py-2 sticky top-0 left-0 right-0 bg-purple-900 shadow-mxl grid grid-cols-1"
-	style="z-index: 100;"
->
-	<a href={resolve('/')} class="mx-auto">
-		<h1 class="font-sans text-center text-white">Frederik Jatzkowski</h1>
-		<div class="h-px bg-amber-400 mt-1"></div>
-	</a>
-</header>
+<div class="flex min-h-dvh flex-col">
+	<header class="sticky top-0 z-50 bg-purple-950 text-white">
+		<div class="page flex h-14 items-center justify-between">
+			<a href={resolve('/')} class="font-display text-lg font-semibold">Frederik Jatzkowski</a>
+			<a
+				href={resolve('/#posts')}
+				class="text-purple-200 decoration-amber-400 decoration-2 underline-offset-8 hover:text-white hover:underline"
+			>
+				Posts
+			</a>
+		</div>
+	</header>
 
-<main class="container mx-auto px-8 py-8 lg:px-32">
-	{@render children()}
-</main>
+	<main class="grow">
+		{@render children()}
+	</main>
 
-<footer class="mx-auto px-8 py-2 bg-purple-900 lg:px-32 lg:grid-cols-8 md:grid-cols-4">
-	<p class="text-amber-400 text-sm">
-		© {new Date().getFullYear()} Frederik Jatzkowski. All Rights Reserved
-	</p>
-</footer>
+	<footer class="bg-purple-950 py-8 text-sm text-purple-200">
+		<div class="page flex flex-wrap justify-between gap-x-8 gap-y-3">
+			<p>© {new Date().getFullYear()} Frederik Jatzkowski. All Rights Reserved</p>
+			<p class="flex gap-6">
+				<a class="hover:text-white" href="https://github.com/frederik-jatzkowski">GitHub</a>
+				<a class="hover:text-white" href="https://www.linkedin.com/in/frederik-jatzkowski/">
+					LinkedIn
+				</a>
+			</p>
+		</div>
+	</footer>
+</div>

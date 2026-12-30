@@ -6,33 +6,32 @@
 	let { post }: { post: BlogPost } = $props();
 </script>
 
-<a
-	class="max-w-sm overflow-hidden shadow-lg bg-amber-400 col-span-1"
-	id="outer"
-	href={resolve('/blog/[title]', { title: post.identifier })}
+<article
+	class="group relative flex flex-col overflow-hidden rounded-xl bg-white ring-1 ring-purple-200 transition-shadow hover:shadow-xl hover:shadow-purple-900/10 hover:ring-purple-400"
 >
-	<div class="px-6 py-4">
-		<div class="text-xs text-purple-900">{post.displayDate}</div>
-		<div class="text-xl mb-4 text-purple-900">{post.title}</div>
-		{#if post.heroImage}
-			<img src={asset(post.heroImage)} alt="" />
-		{/if}
-		<p class="text-purple-900 text-base my-4">
-			{post.intro}
-		</p>
-		{#each post.keywords as keyword (keyword)}
-			<KeywordBadge {keyword} />
-		{/each}
+	{#if post.heroImage}
+		<img
+			src={asset(post.heroImage)}
+			alt=""
+			loading="lazy"
+			class="aspect-[1.91] w-full border-b border-purple-100 bg-white object-cover"
+		/>
+	{/if}
+	<div class="flex grow flex-col p-6">
+		<time datetime={post.isoDate} class="text-sm text-purple-700">{post.displayDate}</time>
+		<h3 class="mt-1 text-2xl font-semibold text-purple-950">
+			<a
+				href={resolve('/blog/[title]', { title: post.identifier })}
+				class="decoration-amber-400 decoration-2 underline-offset-4 group-hover:underline after:absolute after:inset-0"
+			>
+				{post.title}
+			</a>
+		</h3>
+		<p class="mt-3 mb-6 line-clamp-4 leading-relaxed text-purple-950/80">{post.intro}</p>
+		<ul class="mt-auto flex flex-wrap gap-2">
+			{#each post.keywords as keyword (keyword)}
+				<KeywordBadge {keyword} />
+			{/each}
+		</ul>
 	</div>
-</a>
-
-<style>
-	#outer {
-		transition: transform 0.2s ease;
-		cursor: pointer;
-	}
-
-	#outer:hover {
-		transform: scale(1.02);
-	}
-</style>
+</article>

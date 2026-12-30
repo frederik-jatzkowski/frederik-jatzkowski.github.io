@@ -1,7 +1,8 @@
 <script lang="ts">
 	import A from '#lib/shared/presentation/typography/A.svelte';
-	import H4 from '#lib/shared/presentation/typography/H4.svelte';
+	import H2 from '#lib/shared/presentation/typography/H2.svelte';
 	import P from '#lib/shared/presentation/typography/P.svelte';
+	import Ul from '#lib/shared/presentation/typography/Ul.svelte';
 </script>
 
 <P>
@@ -31,7 +32,7 @@
 	and Robert Mank, whose contributions were instrumental to our success.
 </P>
 
-<H4>The Problem: Spatial Transcriptomics and Barcode Layout Optimization</H4>
+<H2>The Problem: Spatial Transcriptomics and Barcode Layout Optimization</H2>
 <P>
 	Our paper addresses a unique and challenging optimization problem in the context of spatial
 	transcriptomics, an exciting field that enables high-resolution spatial mapping of gene
@@ -48,19 +49,19 @@
 	MaxSNP-hard, meaning it’s also hard to approximate.
 </P>
 
-<H4>Approach and Results: Heuristics and CUDA for Faster Runtime</H4>
+<H2>Approach and Results: Heuristics and CUDA for Faster Runtime</H2>
 <P>
 	Given the complexity of the problem, exact methods like Integer Linear Programming (ILP) are
 	infeasible for large instances—think solving for over 786,000 variables! While ILP can
 	theoretically yield optimal results, it’s only applicable to very small-scale cases. To tackle
 	realistic, large-scale instances, we developed a set of heuristics, including:
 </P>
-<ul class="list-disc pl-8">
+<Ul>
 	<li>A sorting-based algorithm</li>
 	<li>A greedy algorithm</li>
 	<li>2-OPT-based local search</li>
 	<li>A genetic algorithm</li>
-</ul>
+</Ul>
 <P>
 	Among these, we found that a combination of the greedy algorithm and 2-OPT local search yielded
 	the best results in terms of both solution quality and runtime. On large-scale arrays, our methods
@@ -71,7 +72,7 @@
 	maintaining high-quality results.
 </P>
 
-<H4>Exploiting Barcode Surplus and Biochemical Constraints</H4>
+<H2>Exploiting Barcode Surplus and Biochemical Constraints</H2>
 <P>
 	One particularly interesting aspect of our research was the surplus of barcodes. Since the pool of
 	possible barcodes is much larger than the number actually needed, we explored the impact of
@@ -85,7 +86,7 @@
 	solutions.
 </P>
 
-<H4>Conclusion and Looking Ahead</H4>
+<H2>Conclusion and Looking Ahead</H2>
 <P>
 	The journey from my bachelor’s thesis to an award-winning paper has been both challenging and
 	rewarding. I’m deeply grateful for the guidance and support from my supervisors and collaborators,
@@ -94,7 +95,7 @@
 	excited about future applications in spatial transcriptomics and beyond.
 </P>
 
-<ul class="list-disc pl-8">
+<Ul>
 	<li>
 		<A href="https://doi.org/10.4230/LIPIcs.SEA.2024.17" target="_blank">
 			If you’d like to dive deeper into the technical details, you can find the paper in the Leibniz
@@ -115,4 +116,4 @@
 			Find out more about the SEA24 conference!
 		</A>
 	</li>
-</ul>
+</Ul>

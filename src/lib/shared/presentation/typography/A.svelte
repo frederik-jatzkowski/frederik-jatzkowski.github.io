@@ -12,7 +12,7 @@
 
 <!-- eslint-disable svelte/no-navigation-without-resolve -- callers pass external or resolved URLs -->
 <a
-	class="font-sans text-base text-justify py-2 text-purple-900/70 hover:text-purple-900 underline decoration-amber-400"
+	class="font-medium text-purple-800 underline decoration-amber-400 decoration-2 underline-offset-4 transition-colors hover:text-purple-600"
 	{href}
 	{target}
 >
